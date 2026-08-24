@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Task - Cloud To-Do App</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>✏️ Edit Task</h1>
+
+        <form
+            action="/update/{{ task['task_id'] }}"
+            method="POST"
+            class="todo-form"
+        >
+
+            <input
+                type="text"
+                name="task"
+                value="{{ task['task'] }}"
+                required
+            >
+
+            <button type="submit">
+                Save Changes
+            </button>
+
+        </form>
+
+        <a href="/" class="back-btn">
+            ← Back to Tasks
+        </a>
+
+    </div>
+
+</body>
+
+</html>

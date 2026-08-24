@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud To-Do App</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+
+        <div class="flash-messages">
+
+            {% for category, message in messages %}
+
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+{% endwith %}
+
+        <h1>☁️ Cloud To-Do App</h1>
+        
+        <div class="stats">
+
+    <div class="stat-card">
+        <h3>{{ total_tasks }}</h3>
+        <p>Total Tasks</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>{{ completed_tasks }}</h3>
+        <p>Completed</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>{{ pending_tasks }}</h3>
+        <p>Pending</p>
+    </div>
+</div>
+
+
+        <form action="/add" method="POST" class="todo-form">
+
+            <input
+                type="text"
+                name="task"
+                placeholder="Enter a task..."
+                required
+            >
+
+            <button type="submit">Add Task</button>
+
+        </form>
+        {% if completed_tasks > 0 %}
+    <div class="clear-completed">
+        <a href="/clear-completed" class="clear-btn">
+            Clear Completed Tasks
+        </a>
+    </div>
+{% endif %}
+
+        <div class="task-list">
+
+            {% for task in tasks %}
+
+            <div class="task">
+
+                {% if task.get("completed") %}
+                    <span class="completed">{{ task["task"] }}</span>
+                {% else %}
+                    <span>{{ task["task"] }}</span>
+                {% endif %}
+
+               {% if not task.get("completed") %}
+    <a href="/complete/{{ task['task_id'] }}" class="complete-btn">
+        Complete
+    </a>
+{% endif %}
+
+<a href="/edit/{{ task['task_id'] }}" class="edit-btn">
+    Edit
+</a>
+
+<a
+ href="/delete/{{ task['task_id'] }}" class="delete-btn"
+ onclick="return confirm('Are you sure you want to delete this task?');"
+>
+    Delete
+</a>
+
+            </div>
+
+            {% else %}
+
+            <p class="empty">
+                No tasks yet. Add your first task!
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
